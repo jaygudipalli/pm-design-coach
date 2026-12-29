@@ -1,6 +1,6 @@
 # Architecture
 
-For plugin maintainers and contributors. If you're just using the plugin, see [USAGE.md](USAGE.md) instead.
+For plugin maintainers and contributors. New users should start with the [README walkthrough](README.md#try-it-in-claude-code), then use [USAGE.md](USAGE.md) for scenarios. This page explains internal components; the README shows the user workflow.
 
 ---
 

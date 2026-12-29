@@ -20,23 +20,24 @@ Everything you can do with PM Design Coach, organized by scenario.
 
 ## Quick orientation
 
-PM Design Coach has three types of components:
+Start with the problem you have. You do not need to learn the internal skills or agents to use the plugin.
 
-- **Skills** — workflows the plugin runs with you (e.g., the 9-step design flow). Trigger automatically from natural language *or* via a slash command.
-- **Agents** — specialists invoked by skills at the hardest steps (hypothesis, metrics, evals, epics, stories).
-- **Commands** — slash-command entry points that start a specific skill explicitly.
-
-| Command | Skill | What it does |
+| I want to... | Command | What to provide |
 |---|---|---|
-| `/design` | product-design | Walk any product idea through the 9-step design flow |
-| `/diagnose` | metric-diagnosis | 6-step playbook for a sudden metric change |
-| `/review` | prd-review | Audit an existing PRD against the rubric |
-| `/iterate` | design-iterate | Modify a prior design; auto-updates affected sections |
-| `/epics` | generate-epics | Produce workstream-organized epics from a design |
-| `/stories` | generate-stories | Produce INVEST stories + Jira CSV from epics |
-| `/update-plan` | update-delivery-plan | Propagate design changes into existing epics/stories |
+| Shape an idea into a product plan | `/pm-design-coach:design` | Idea, target user, goal, timeline, and constraints |
+| Review a PRD | `/pm-design-coach:review` | The full document or its local file path |
+| Investigate a changed metric | `/pm-design-coach:diagnose` | Metric definition, period, size of change, and affected segments |
+| Plan larger work packages | `/pm-design-coach:epics` | An agreed, saved `design.md` |
+| Break work into user stories | `/pm-design-coach:stories` | Reviewed `epics.md` and the source design |
+| Revise the design | `/pm-design-coach:iterate` | What changed and why |
+| Refresh the delivery plan | `/pm-design-coach:update-plan` | Revised design and existing epics/pm-design-coach:stories |
 
-All session output is written to `./pm-design-coach/` in your working directory.
+**Commands in this guide use the full plugin prefix.** Enter them inside Claude Code, not your terminal. [Load the plugin first](INSTALL.md).
+
+Delivery steps are requested individually. The coach asks for clarification; answer what you know and label unknown baselines or targets as assumptions. Review each deliverable before moving on.
+
+Outputs belong in `./pm-design-coach/` under the directory where you started Claude Code. Before requesting epics, confirm `design.md` was saved. If the design is only in the chat, ask Claude to save the agreed version to that path.
+
 
 ---
 
@@ -45,7 +46,7 @@ All session output is written to `./pm-design-coach/` in your working directory.
 You have a product idea (or your boss just handed you one) and need to get it from "build X" to a shippable MVP with measurable outcomes.
 
 ```
-/design
+/pm-design-coach:design
 
 Design a loyalty-program redesign for a mid-size restaurant chain.
 ```
@@ -59,7 +60,7 @@ Design a loyalty-program redesign for a mid-size restaurant chain.
 5. At Step 8, delegates to `metrics-architect` for the full metric tree
 6. **Mandatory Traceability Check** — `Problem metric === Hypothesis metric === North Star`
 7. At Step 9 (AI products only), delegates to `ai-eval-designer` for eval plan
-8. Writes the complete design to `./pm-design-coach/design.md`
+8. Writes the complete design to `./pm-design-coach/pm-design-coach:design.md`
 
 **Time:** 20–40 minutes for a well-scoped product.
 
@@ -70,7 +71,7 @@ Design a loyalty-program redesign for a mid-size restaurant chain.
 A metric dropped overnight. Leadership wants an answer.
 
 ```
-/diagnose
+/pm-design-coach:diagnose
 
 Our pickup repeat rate dropped 8% week-over-week.
 Started Monday morning. All stores. Unexpected.
@@ -92,7 +93,7 @@ Started Monday morning. All stores. Unexpected.
 You wrote a PRD. Before sharing it with engineering, you want a critical review.
 
 ```
-/review
+/pm-design-coach:review
 
 Here's my PRD: [paste or reference a file]
 ```
@@ -113,18 +114,18 @@ Here's my PRD: [paste or reference a file]
 Your design is done. Time to plan delivery.
 
 ```
-/epics
+/pm-design-coach:epics
 ```
 
 **What happens:**
 
-1. Coach reads `./pm-design-coach/design.md`
+1. Coach reads `./pm-design-coach/pm-design-coach:design.md`
 2. Confirms scope (v1 only or include Phase 2/3 roadmap)
 3. Delegates to `epic-architect`
 4. Produces 6–10 epics organized by workstream (Backend / Frontend / Data / Infra / AI-ML / DevOps / Design / PM / GTM / Legal)
 5. Includes dependency graph
 6. Every epic traces back to a hypothesis step and outcome metric
-7. Writes to `./pm-design-coach/epics.md`
+7. Writes to `./pm-design-coach/pm-design-coach:epics.md`
 
 **Time:** 5–10 minutes.
 
@@ -137,18 +138,18 @@ Your design is done. Time to plan delivery.
 Epics are done. Time for the backlog.
 
 ```
-/stories
+/pm-design-coach:stories
 ```
 
 **What happens:**
 
-1. Coach reads `./pm-design-coach/epics.md` and `./pm-design-coach/design.md`
+1. Coach reads `./pm-design-coach/pm-design-coach:epics.md` and `./pm-design-coach/pm-design-coach:design.md`
 2. Confirms scope (all epics or subset) and AC depth (default: PM-level with dev hints)
 3. Delegates to `story-writer`
 4. For each epic, produces 2–6 INVEST-validated stories
 5. Each story: user-story format + Given/When/Then AC + 2–3 dev hints + T-shirt (S/M/L/XL) + Jira story points (2/3/5/8) + traceability
 6. Writes two files:
-   - `./pm-design-coach/stories.md` — human-readable
+   - `./pm-design-coach/pm-design-coach:stories.md` — human-readable
    - `./pm-design-coach/jira-import.csv` — ready for Jira CSV import
 
 **Time:** 10–20 minutes depending on epic count.
@@ -162,14 +163,14 @@ See [jira-mapping.md](skills/generate-stories/references/jira-mapping.md) for ho
 Your VP saw the design and wants to change the target user.
 
 ```
-/iterate
+/pm-design-coach:iterate
 
 Change the target user from "part-time drivers" to "new drivers in their first 90 days".
 ```
 
 **What happens:**
 
-1. Coach reads `./pm-design-coach/design.md`
+1. Coach reads `./pm-design-coach/pm-design-coach:design.md`
 2. Identifies that this change affects Steps 5–8 (pain points, hypothesis, solutions, MVP, metrics)
 3. Shows a preview of what will be rewritten vs flagged for your review
 4. Delegates to specialist agents for the rewrites (`hypothesis-sharpener` for the new hypothesis, `metrics-architect` for updated metrics)
@@ -184,10 +185,10 @@ Change the target user from "part-time drivers" to "new drivers in their first 9
 
 ## Scenario 7: Propagate design changes into epics and stories
 
-After `/iterate`, your epics and stories may be stale.
+After `/pm-design-coach:iterate`, your epics and stories may be stale.
 
 ```
-/update-plan
+/pm-design-coach:update-plan
 ```
 
 **What happens:**
@@ -210,28 +211,28 @@ Real sequence for a greenfield product:
 
 ```bash
 # Day 1 — design
-/design
+/pm-design-coach:design
 # ... 30 minutes of Socratic conversation ...
-# → writes ./pm-design-coach/design.md
+# → writes ./pm-design-coach/pm-design-coach:design.md
 
 # Day 1 — plan delivery
-/epics
-# → writes ./pm-design-coach/epics.md (8 epics)
+/pm-design-coach:epics
+# → writes ./pm-design-coach/pm-design-coach:epics.md (8 epics)
 
-/stories
-# → writes ./pm-design-coach/stories.md (32 stories)
+/pm-design-coach:stories
+# → writes ./pm-design-coach/pm-design-coach:stories.md (32 stories)
 # → writes ./pm-design-coach/jira-import.csv
 
 # Day 1 — import to Jira
 # (see jira-mapping.md for instructions)
 
 # Day 3 — VP review, scope changes
-/iterate
+/pm-design-coach:iterate
 # "Change timeline from 2 quarters to 1 quarter — drop Phase 2"
 # → rewrites affected sections of design.md
 # → flags 3 epics as stale
 
-/update-plan
+/pm-design-coach:update-plan
 # → regenerates 3 epics, 9 stories
 # → updates jira-import.csv
 # → logs change to CHANGELOG.md
@@ -245,15 +246,15 @@ Everything the plugin produces lives in `./pm-design-coach/` in your working dir
 
 | File | Produced by | Contents |
 |---|---|---|
-| `design.md` | `/design`, `/iterate` | The complete 9-step design + traceability check |
-| `epics.md` | `/epics`, `/update-plan` | Workstream-organized epics with dependencies |
-| `stories.md` | `/stories`, `/update-plan` | INVEST-format user stories |
-| `jira-import.csv` | `/stories`, `/update-plan` | Jira CSV with standard field mapping |
-| `CHANGELOG.md` | `/iterate`, `/update-plan` | Append-only log of changes |
+| `design.md` | `/pm-design-coach:design`, `/pm-design-coach:iterate` | The complete 9-step design + traceability check |
+| `epics.md` | `/pm-design-coach:epics`, `/pm-design-coach:update-plan` | Workstream-organized epics with dependencies |
+| `stories.md` | `/pm-design-coach:stories`, `/pm-design-coach:update-plan` | INVEST-format user stories |
+| `jira-import.csv` | `/pm-design-coach:stories`, `/pm-design-coach:update-plan` | Jira CSV with standard field mapping |
+| `CHANGELOG.md` | `/pm-design-coach:iterate`, `/pm-design-coach:update-plan` | Append-only log of changes |
 
 **Recommended**: commit `./pm-design-coach/` to git. It gives you version history, review via PR, and share-via-link for stakeholders.
 
-**NOT recommended**: editing the files by hand except for small tweaks. If you want substantive changes, use `/iterate` so the traceability check runs and CHANGELOG stays accurate.
+**NOT recommended**: editing the files by hand except for small tweaks. If you want substantive changes, use `/pm-design-coach:iterate` so the traceability check runs and CHANGELOG stays accurate.
 
 ---
 

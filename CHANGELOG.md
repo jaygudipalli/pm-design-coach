@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- (Nothing yet)
+- Beginner-focused README with a visual workflow, command chooser, sample conversation, and output guide.
+- Clone-and-load setup instructions and namespaced commands for Claude Code.
+- Clear separation between user guidance and maintainer architecture documentation.
 
 ---
 
