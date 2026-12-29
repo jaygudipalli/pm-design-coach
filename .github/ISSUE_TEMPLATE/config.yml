@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Discussion / Question
-    url: https://github.com/jayachandragudipalli/pm-design-coach/discussions
+    url: https://github.com/jaygudipalli/pm-design-coach/discussions
     about: Ask a question, propose a framework change, or discuss PM practice
   - name: Security Issue
-    url: https://github.com/jayachandragudipalli/pm-design-coach/security/advisories/new
+    url: https://github.com/jaygudipalli/pm-design-coach/security/advisories/new
     about: Report a security vulnerability privately (do NOT open a public issue)

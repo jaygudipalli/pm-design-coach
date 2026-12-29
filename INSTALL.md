@@ -42,7 +42,7 @@ Use this if you want to customize the plugin or contribute changes.
 ### Step 1 — Clone
 
 ```bash
-git clone https://github.com/jayachandragudipalli/pm-design-coach.git
+git clone https://github.com/jaygudipalli/pm-design-coach.git
 cd pm-design-coach
 ```
 
@@ -161,7 +161,7 @@ See [jira-mapping.md](skills/generate-stories/references/jira-mapping.md#trouble
 
 ### Still stuck?
 
-Open an issue: [GitHub Issues](https://github.com/jayachandragudipalli/pm-design-coach/issues)
+Open an issue: [GitHub Issues](https://github.com/jaygudipalli/pm-design-coach/issues)
 
 ---
 

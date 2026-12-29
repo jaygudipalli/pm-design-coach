@@ -4,10 +4,10 @@
   "description": "A Claude Code plugin that walks any PM from vague idea → sharp hypothesis → prioritized MVP → measurable outcome metrics → launch-ready eval plan → epics → user stories → Jira-importable backlog. Enforces 3 mandatory gates (AI vs Conventional decision, outcome discipline, traceability check) that catch the most common PM failure modes. Covers both AI and conventional products. Includes delivery pipeline (/epics, /stories) and change management (/iterate, /update-plan).",
   "author": {
     "name": "Jayachandra Gudipalli",
-    "url": "https://github.com/jayachandragudipalli"
+    "url": "https://github.com/jaygudipalli"
   },
-  "homepage": "https://github.com/jayachandragudipalli/pm-design-coach",
-  "repository": "https://github.com/jayachandragudipalli/pm-design-coach",
+  "homepage": "https://github.com/jaygudipalli/pm-design-coach",
+  "repository": "https://github.com/jaygudipalli/pm-design-coach",
   "license": "MIT",
   "keywords": [
     "Product Management",

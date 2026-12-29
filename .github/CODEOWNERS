@@ -6,21 +6,21 @@
 # For details: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/about-code-owners
 
 # Default owner for everything (update jayachandragudipalli to your GitHub username or team)
-*                                  @jayachandragudipalli
+*                                  @jaygudipalli
 
 # Skills — framework-level changes need extra review
-/skills/                           @jayachandragudipalli
-/skills/product-design/            @jayachandragudipalli
+/skills/                           @jaygudipalli
+/skills/product-design/            @jaygudipalli
 
 # Agents — behavior changes affect all skills that delegate
-/agents/                           @jayachandragudipalli
+/agents/                           @jaygudipalli
 
 # OSS governance files
-/.github/                          @jayachandragudipalli
-/CODE_OF_CONDUCT.md                @jayachandragudipalli
-/SECURITY.md                       @jayachandragudipalli
-/LICENSE                           @jayachandragudipalli
-/CHANGELOG.md                      @jayachandragudipalli
+/.github/                          @jaygudipalli
+/CODE_OF_CONDUCT.md                @jaygudipalli
+/SECURITY.md                       @jaygudipalli
+/LICENSE                           @jaygudipalli
+/CHANGELOG.md                      @jaygudipalli
 
 # Plugin manifest — versioning decisions
-/.claude-plugin/plugin.json        @jayachandragudipalli
+/.claude-plugin/plugin.json        @jaygudipalli
