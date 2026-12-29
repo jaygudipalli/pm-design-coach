@@ -1,0 +1,117 @@
+name: Validate plugin
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate-manifest:
+    name: Validate plugin.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check plugin.json is valid JSON
+        run: |
+          if ! python3 -m json.tool .claude-plugin/plugin.json > /dev/null; then
+            echo "::error::plugin.json is not valid JSON"
+            exit 1
+          fi
+      - name: Check required fields
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          m = json.load(open('.claude-plugin/plugin.json'))
+          required = ['name', 'version', 'description']
+          missing = [f for f in required if f not in m or not m[f]]
+          if missing:
+              print(f"::error::plugin.json missing required fields: {missing}")
+              sys.exit(1)
+          # Semver check
+          import re
+          if not re.match(r'^\d+\.\d+\.\d+', m['version']):
+              print(f"::error::version must be semver (got {m['version']})")
+              sys.exit(1)
+          print(f"plugin.json OK: {m['name']} v{m['version']}")
+          PY
+
+  validate-frontmatter:
+    name: Validate YAML frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all SKILL.md / agent / command files have frontmatter
+        run: |
+          python3 - <<'PY'
+          import glob, sys, re
+          failures = []
+
+          def check(path, required_fields):
+              with open(path) as f:
+                  content = f.read()
+              if not content.startswith('---'):
+                  failures.append(f"{path}: no YAML frontmatter")
+                  return
+              m = re.match(r'---\n(.*?)\n---', content, re.DOTALL)
+              if not m:
+                  failures.append(f"{path}: malformed frontmatter")
+                  return
+              fm = m.group(1)
+              for field in required_fields:
+                  if not re.search(rf'^{field}\s*:', fm, re.MULTILINE):
+                      failures.append(f"{path}: missing field '{field}'")
+
+          for p in glob.glob('skills/*/SKILL.md'):
+              check(p, ['name', 'description'])
+          for p in glob.glob('agents/*.md'):
+              check(p, ['name', 'description'])
+          for p in glob.glob('commands/*.md'):
+              check(p, ['description'])
+
+          if failures:
+              for f in failures:
+                  print(f"::error::{f}")
+              sys.exit(1)
+          print("All frontmatter OK")
+          PY
+
+  validate-references:
+    name: Check internal references
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check referenced files exist
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          failures = []
+          # Find references/*.md mentions in SKILL.md files; check they exist
+          for skill in glob.glob('skills/*/SKILL.md'):
+              skill_dir = skill.rsplit('/', 1)[0]
+              with open(skill) as f:
+                  content = f.read()
+              refs = re.findall(r'references/([a-z0-9\-]+\.md)', content)
+              for ref in set(refs):
+                  ref_path = f"{skill_dir}/references/{ref}"
+                  import os
+                  if not os.path.exists(ref_path):
+                      failures.append(f"{skill}: references missing file {ref_path}")
+          if failures:
+              for f in failures:
+                  print(f"::error::{f}")
+              sys.exit(1)
+          print("All internal references resolve")
+          PY
+
+  markdown-lint:
+    name: Markdown lint (soft check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install markdownlint
+        run: npm install -g markdownlint-cli
+      - name: Run markdownlint
+        continue-on-error: true  # soft warning only; style not enforced
+        run: |
+          markdownlint '**/*.md' --ignore node_modules --ignore .github || true

@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# User-generated session files produced by the plugin at runtime
+# (These are created in the user's working directory, not the plugin repo,
+# but ignore here defensively in case someone tests the plugin inside this repo.)
+pm-design-coach/

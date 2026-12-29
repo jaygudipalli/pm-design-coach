@@ -1,0 +1,35 @@
+{
+  "name": "pm-design-coach",
+  "version": "1.3.1",
+  "description": "A Claude Code plugin that walks any PM from vague idea → sharp hypothesis → prioritized MVP → measurable outcome metrics → launch-ready eval plan → epics → user stories → Jira-importable backlog. Enforces 3 mandatory gates (AI vs Conventional decision, outcome discipline, traceability check) that catch the most common PM failure modes. Covers both AI and conventional products. Includes delivery pipeline (/epics, /stories) and change management (/iterate, /update-plan).",
+  "author": {
+    "name": "Jayachandra Gudipalli",
+    "url": "https://github.com/jayachandragudipalli"
+  },
+  "homepage": "https://github.com/jayachandragudipalli/pm-design-coach",
+  "repository": "https://github.com/jayachandragudipalli/pm-design-coach",
+  "license": "MIT",
+  "keywords": [
+    "Product Management",
+    "Product Design",
+    "product-management",
+    "product-design",
+    "pm",
+    "pm-interview",
+    "ai-products",
+    "hypothesis-design",
+    "north-star-metric",
+    "outcome-metrics",
+    "traceability",
+    "mvp-scoping",
+    "prd-review",
+    "metric-diagnosis",
+    "ai-evals",
+    "epics",
+    "user-stories",
+    "jira",
+    "invest",
+    "delivery-planning",
+    "socratic-coaching"
+  ]
+}

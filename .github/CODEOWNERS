@@ -1,0 +1,26 @@
+# PM Design Coach — Code Owners
+# Lines starting with # are comments.
+# Each line is a file pattern followed by one or more owners.
+# Later patterns take precedence.
+#
+# For details: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/about-code-owners
+
+# Default owner for everything (update jayachandragudipalli to your GitHub username or team)
+*                                  @jayachandragudipalli
+
+# Skills — framework-level changes need extra review
+/skills/                           @jayachandragudipalli
+/skills/product-design/            @jayachandragudipalli
+
+# Agents — behavior changes affect all skills that delegate
+/agents/                           @jayachandragudipalli
+
+# OSS governance files
+/.github/                          @jayachandragudipalli
+/CODE_OF_CONDUCT.md                @jayachandragudipalli
+/SECURITY.md                       @jayachandragudipalli
+/LICENSE                           @jayachandragudipalli
+/CHANGELOG.md                      @jayachandragudipalli
+
+# Plugin manifest — versioning decisions
+/.claude-plugin/plugin.json        @jayachandragudipalli
